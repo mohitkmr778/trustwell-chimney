@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { galleryItems } from "@/lib/site";
 import { DropletIcon, MoveIcon, ToolboxIcon, WrenchIcon } from "./Icons";
 
@@ -13,6 +14,13 @@ const categoryGradients = {
   Servicing: "from-gold-500 to-brand-700",
   Repair: "from-ink-700 to-brand-800",
   Reinstallation: "from-brand-500 to-ink-800",
+} as const;
+
+const categoryTints = {
+  Installation: "rgba(185,28,46,0.22)",
+  Servicing: "rgba(200,149,44,0.28)",
+  Repair: "rgba(23,26,34,0.4)",
+  Reinstallation: "rgba(226,88,91,0.28)",
 } as const;
 
 export default function Gallery() {
@@ -37,21 +45,46 @@ export default function Gallery() {
             const Icon = categoryIcons[item.category as keyof typeof categoryIcons];
             const gradient =
               categoryGradients[item.category as keyof typeof categoryGradients];
+            const tint = categoryTints[item.category as keyof typeof categoryTints];
+            const hasImage = "image" in item && Boolean(item.image);
+            const isContain = "fit" in item && item.fit === "contain";
             return (
               <div
                 key={item.title}
                 className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-ink-100"
               >
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${gradient} transition-transform duration-500 group-hover:scale-105`}
-                />
+                {hasImage ? (
+                  <div
+                    className={`absolute inset-0 transition-transform duration-500 group-hover:scale-105 ${isContain ? "bg-white" : ""}`}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      style={
+                        "imagePosition" in item && item.imagePosition
+                          ? { objectPosition: item.imagePosition }
+                          : undefined
+                      }
+                      className={isContain ? "object-contain p-8" : "object-cover"}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br ${gradient} transition-transform duration-500 group-hover:scale-105`}
+                  />
+                )}
+                {hasImage && (
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 mix-blend-multiply"
+                    style={{ backgroundColor: tint }}
+                  />
+                )}
                 <div
                   aria-hidden
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5), transparent 45%)",
-                  }}
+                  className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/10 to-transparent"
                 />
                 <div className="absolute inset-0 flex flex-col items-start justify-between p-6">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur">

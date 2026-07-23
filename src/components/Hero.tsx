@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site, stats } from "@/lib/site";
 import { ChevronRightIcon, ClockIcon, MailIcon, PhoneIcon } from "./Icons";
 
@@ -82,8 +83,15 @@ export default function Hero() {
             aria-hidden
             className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-600/30 to-gold-500/20 blur-2xl"
           />
-          <div className="relative animate-float-slow rounded-[2rem] bg-gradient-to-br from-ink-700 to-ink-800 p-8 shadow-2xl ring-1 ring-white/10 sm:p-10">
-            <HeroChimneyIllustration />
+          <div className="relative aspect-square animate-float-slow overflow-hidden rounded-[2rem] bg-white shadow-2xl ring-1 ring-white/10">
+            <Image
+              src="/images/hero-chimney.jpg"
+              alt="Trustwell auto-clean kitchen chimney"
+              fill
+              priority
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              className="object-contain p-10"
+            />
           </div>
 
           <div className="absolute -bottom-6 -left-6 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:-left-10">
@@ -104,60 +112,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  );
-}
-
-function HeroChimneyIllustration() {
-  return (
-    <svg viewBox="0 0 320 320" className="h-full w-full">
-      <defs>
-        <linearGradient id="hoodGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e2585b" />
-          <stop offset="100%" stopColor="#941525" />
-        </linearGradient>
-      </defs>
-      <rect x="24" y="230" width="272" height="14" rx="7" fill="#0f1117" opacity="0.4" />
-      <rect x="120" y="30" width="80" height="130" rx="10" fill="#2e3340" />
-      <rect x="132" y="46" width="56" height="98" rx="6" fill="#171a22" />
-      <path
-        d="M60 190 L130 150 Q160 138 190 150 L260 190 Q260 220 220 224 L100 224 Q60 220 60 190Z"
-        fill="url(#hoodGrad)"
-      />
-      <rect x="95" y="222" width="130" height="16" rx="4" fill="#4a0a13" />
-      <circle cx="120" cy="230" r="4" fill="#e0b148" />
-      <circle cx="140" cy="230" r="4" fill="#f4f5f7" />
-      <circle cx="160" cy="230" r="4" fill="#c2c6cf" />
-      <circle cx="180" cy="230" r="4" fill="#c2c6cf" />
-      <path
-        d="M70 260 h180"
-        stroke="#454b57"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
-      <path
-        d="M85 260 v18 a6 6 0 0 0 6 6 h138 a6 6 0 0 0 6 -6 v-18"
-        fill="#2e3340"
-      />
-      {[100, 140, 180, 220].map((cx) => (
-        <g key={cx}>
-          <circle cx={cx} cy="278" r="12" fill="#171a22" />
-          <circle cx={cx} cy="278" r="5" fill="#c8952c" />
-        </g>
-      ))}
-      <path
-        d="M150 130 q-14 -22 2 -38"
-        stroke="rgba(255,255,255,0.4)"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M172 122 q-10 -18 4 -32"
-        stroke="rgba(255,255,255,0.25)"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }

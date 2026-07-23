@@ -9,10 +9,7 @@ export const site = {
   address: "Kondli Banger, Near Shiv Mandir, Purani Haveli, Sec. 149, Noida - 201310",
   mapEmbedSrc:
     "https://www.google.com/maps?q=Kondli+Banger+Near+Shiv+Mandir+Purani+Haveli+Sector+149+Noida+201310&output=embed",
-  hours: [
-    { day: "Monday - Saturday", time: "8:00 AM - 8:00 PM" },
-    { day: "Sunday", time: "9:00 AM - 5:00 PM (Emergency only)" },
-  ],
+  hours: [{ day: "Every Day", time: "Open 24 Hours" }],
 } as const;
 
 export const navLinks = [
@@ -88,12 +85,46 @@ export const stats = [
 ] as const;
 
 export const galleryItems = [
-  { title: "Kitchen Chimney Installation", category: "Installation" },
-  { title: "Deep Cleaning & Degreasing", category: "Servicing" },
-  { title: "Motor & Suction Repair", category: "Repair" },
-  { title: "Auto-Clean Chimney Service", category: "Servicing" },
-  { title: "Gas Hob & Cooktop Fitting", category: "Installation" },
-  { title: "Chimney Reinstallation", category: "Reinstallation" },
+  {
+    title: "Kitchen Chimney Installation",
+    category: "Installation",
+    image: "/images/gallery-kitchen.jpg",
+    fit: "cover",
+    imagePosition: "center 30%",
+  },
+  {
+    title: "Deep Cleaning & Degreasing",
+    category: "Servicing",
+    image: "/images/hero-chimney.jpg",
+    fit: "contain",
+  },
+  {
+    title: "Motor & Suction Repair",
+    category: "Repair",
+    image: "/images/gallery-installed.jpg",
+    fit: "cover",
+    imagePosition: "center 15%",
+  },
+  {
+    title: "Auto-Clean Chimney Service",
+    category: "Servicing",
+    image: "/images/gallery-kitchen.jpg",
+    fit: "cover",
+    imagePosition: "center 65%",
+  },
+  {
+    title: "Gas Hob & Cooktop Fitting",
+    category: "Installation",
+    image: "/images/about-hob.jpg",
+    fit: "contain",
+  },
+  {
+    title: "Chimney Reinstallation",
+    category: "Reinstallation",
+    image: "/images/gallery-installed.jpg",
+    fit: "cover",
+    imagePosition: "center 55%",
+  },
 ] as const;
 
 export const testimonials = [

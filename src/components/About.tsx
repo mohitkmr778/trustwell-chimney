@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { brands, site } from "@/lib/site";
 import { CheckIcon } from "./Icons";
 
@@ -30,8 +31,14 @@ export default function About() {
               aria-hidden
               className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-gold-500/15 to-brand-500/10"
             />
-            <div className="rounded-[2rem] bg-ink-50 p-8 shadow-sm ring-1 ring-ink-100 sm:p-10">
-              <HobIllustration />
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-ink-50 shadow-sm ring-1 ring-ink-100">
+              <Image
+                src="/images/about-hob.jpg"
+                alt="4-burner gas hob serviced by Trustwell"
+                fill
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                className="object-contain p-8 sm:p-10"
+              />
             </div>
             <div className="absolute -bottom-6 -right-4 rounded-2xl bg-white p-5 shadow-xl ring-1 ring-ink-100 sm:-right-8">
               <p className="font-display text-3xl font-extrabold text-brand-600">10+</p>
@@ -96,49 +103,5 @@ export default function About() {
         </div>
       </div>
     </section>
-  );
-}
-
-function HobIllustration() {
-  return (
-    <svg viewBox="0 0 320 260" className="h-full w-full">
-      <rect x="10" y="20" width="300" height="200" rx="16" fill="#171a22" />
-      <rect x="26" y="36" width="268" height="168" rx="10" fill="#0f1117" />
-      {[
-        { cx: 95, cy: 90 },
-        { cx: 225, cy: 90 },
-        { cx: 95, cy: 165 },
-        { cx: 225, cy: 165 },
-      ].map((p, i) => (
-        <g key={i}>
-          <circle cx={p.cx} cy={p.cy} r="34" fill="#2e3340" />
-          <circle cx={p.cx} cy={p.cy} r="26" fill="none" stroke="#c8952c" strokeWidth="2.5" />
-          {Array.from({ length: 8 }).map((_, idx) => {
-            const angle = (idx / 8) * Math.PI * 2;
-            const x1 = p.cx + Math.cos(angle) * 10;
-            const y1 = p.cy + Math.sin(angle) * 10;
-            const x2 = p.cx + Math.cos(angle) * 20;
-            const y2 = p.cy + Math.sin(angle) * 20;
-            return (
-              <line
-                key={idx}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="#e0b148"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            );
-          })}
-          <circle cx={p.cx} cy={p.cy} r="4" fill="#e2585b" />
-        </g>
-      ))}
-      <rect x="46" y="184" width="228" height="14" rx="4" fill="#2e3340" />
-      {[80, 130, 180, 230].map((cx) => (
-        <circle key={cx} cx={cx} cy="191" r="5" fill="#c2c6cf" />
-      ))}
-    </svg>
   );
 }
